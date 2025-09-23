@@ -1,30 +1,29 @@
 #IMPORTING
-from flask import Flask , render_template , request
+from flask import Flask, render_template
+import os
 
 #INTERACTION
-web = Flask(__name__)
-
-@web.route('/')
-@web.route('/register')
+app = Flask(__name__)
+picfolder = os.path.join('static')
+app.config['UPLOAD_FOLDER'] = picfolder
+#MAPPING
+@app.route('/')
 
 #INPUTS
-def homepage():
-    return render_template('register.html')
+def first():
+    pic = os.path.join(app.config['UPLOAD_FOLDER'],'jeffrey-workman-YvkH8R1zoQM-unsplash.jpg')
+    return render_template("home.html",user_image = pic)
 
 #MAPPING
-@web.route("/confirmation" , methods=['POST','GET'])
+@app.route('/second')
 #INPUTS
-def register():
-    if request.method == "POST":
-        n = request.form.get('name')
-        c = request.form.get('city')
-        p = request.form.get('phone number')
-        return render_template('confirm.html', name = n , city = c, phonenumber = p)
-
-
+def second():
+    return render_template("second.html")
 
 
 #MAIN
-if __name__ == "__main__":
-    web.run(debug=True)
+if __name__ == '__main__':
+    app.run(debug = True)
+
+
 
